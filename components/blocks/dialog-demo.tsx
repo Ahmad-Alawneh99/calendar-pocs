@@ -12,13 +12,12 @@ import {
 import { Field, FieldGroup } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-import { ReactNode } from "react"
+import { Dispatch, ReactNode, SetStateAction } from "react"
 
-export function DialogDemo({ children }: { children: ReactNode }) {
+export function DialogDemo({ isDialogOpen, setDialogOpen, onConfirm, onCancel }: { isDialogOpen: boolean, setDialogOpen: Dispatch<SetStateAction<boolean>>, onConfirm: () => void, onCancel: () => void }) {
   return (
-    <Dialog>
+    <Dialog open={isDialogOpen}>
       <form>
-        {children}
         <DialogContent className="sm:max-w-sm">
           <DialogHeader>
             <DialogTitle>Confirm booking</DialogTitle>
@@ -37,8 +36,14 @@ export function DialogDemo({ children }: { children: ReactNode }) {
             </Field>
           </FieldGroup>
           <DialogFooter>
-            <DialogClose render={<Button variant="outline">Cancel</Button>} />
-            <Button type="submit">Save changes</Button>
+            <Button variant="outline" onClick={() => {
+              setDialogOpen(false);
+              onCancel();
+            }}>Cancel</Button>
+            <Button type="submit" onClick={() => {
+              setDialogOpen(false);
+              onConfirm();
+            }}>Save changes</Button>
           </DialogFooter>
         </DialogContent>
       </form>
